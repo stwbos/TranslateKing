@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>翻译王 (TranslateKing) — 全场景轻量级双语对照翻译扩展</title>
+  <meta name="description" content="网页双语阅读、全平台可拖拽视频双语字幕、学术 PDF 左右对照工作台、划词词典与生词本。零中转隐私保护。" />
+  <link rel="icon" type="image/png" href="assets/icon-128.png" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #fbfbfd;
+      --label: #1d1d1f;
+      --secondary: #515154;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --pill-bg: rgba(118, 118, 128, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --surface: #2c2c2e;
+        --surface-subtle: #242426;
+        --label: #f5f5f7;
+        --secondary: #d1d1d6;
+        --muted: #98989d;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #0a84ff;
+        --accent-hover: #2997ff;
+        --accent-soft: rgba(10, 132, 255, 0.2);
+        --pill-bg: rgba(120, 120, 128, 0.26);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .hero {
+      text-align: center;
+      padding: 20px 0 40px;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--secondary);
+      font-size: 16px;
+      text-wrap: pretty;
+    }
+    .actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms ease, opacity 150ms ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--pill-bg);
+      color: var(--label);
+    }
+    .btn-secondary:hover {
+      opacity: 0.85;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .privacy-band {
+      margin-top: 24px;
+      background: var(--surface-subtle);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .privacy-band strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+    .privacy-band span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="assets/icon-128.png" alt="TranslateKing Logo" class="logo" width="72" height="72" />
+      <h1>翻译王 · TranslateKing</h1>
+      <p class="subtitle">
+        轻量、克制、隐私优先的全场景双语对照翻译扩展。覆盖网页伴读、可拖拽视频双语字幕、学术 PDF 原位对照工作台与划词生词本。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="privacy.html">查看隐私政策 · Privacy Policy</a>
+        <a class="btn btn-secondary" href="https://github.com/stwbos/TranslateKing/issues" target="_blank" rel="noopener noreferrer">问题反馈与建议 · Feedback</a>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="核心特性">
+      <article class="card">
+        <h2>网页双语伴读</h2>
+        <p>自动识别外文网页并在原文下方无缝插入译文，或一键切换纯译文替换；提供 7 款自适应主题与贴边悬浮球，深度兼容 X、LinkedIn、Wikipedia 与 Shadow DOM 站点。</p>
+      </article>
+      <article class="card">
+        <h2>全平台可拖拽视频字幕</h2>
+        <p>支持 YouTube、Bilibili 与全网 HTML5 / 画中画视频实时双语字幕，字幕高度支持上下自由拖拽与持久化记忆，内置时间轴总结检查器与一键 .SRT 导出。</p>
+      </article>
+      <article class="card">
+        <h2>学术 PDF 双语工作台</h2>
+        <p>左原文可划词复制、右译文 1:1 坐标原位覆盖，自动保护数学公式与双栏图表；支持对照 / 仅译 / 原文三视图实时切换、拖放打开与三模式打印导出。</p>
+      </article>
+      <article class="card">
+        <h2>划词精读 · 输入互译 · 多引擎</h2>
+        <p>内置免费双擎开箱即用，自由接入 DeepSeek、OpenAI 兼容接口与本地 Ollama；支持 Ctrl 悬停单段译、三击空格输入框互译与本地生词本 CSV 导出。</p>
+      </article>
+    </section>
+
+    <section class="privacy-band">
+      <div>
+        <strong>零中转、纯本地隐私设计 · Privacy by Design</strong>
+        <span>所有配置、API Key 与生词本均保存在本机浏览器存储，本地 PDF 永不上传远端服务器。</span>
+      </div>
+      <a class="btn btn-secondary" href="privacy.html">阅读完整隐私政策 →</a>
+    </section>
+
+    <footer>
+      Copyright © 2026 TranslateKing. All rights reserved. ·
+      <a href="privacy.html">隐私政策</a> ·
+      <a href="https://github.com/stwbos/TranslateKing/issues" target="_blank" rel="noopener noreferrer">支持与反馈</a>
+    </footer>
+  </div>
+</body>
+</html>

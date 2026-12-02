@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>翻译王 (TranslateKing) 隐私政策 · Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --label: #1d1d1f;
+      --secondary: #515154;
+      --muted: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --code-bg: rgba(118, 118, 128, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --surface: #2c2c2e;
+        --label: #f5f5f7;
+        --secondary: #d1d1d6;
+        --muted: #98989d;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #0a84ff;
+        --accent-soft: rgba(10, 132, 255, 0.2);
+        --code-bg: rgba(120, 120, 128, 0.28);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px 64px;
+      background: var(--bg);
+      color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .lang-section {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .updated {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 24px 0 10px;
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: var(--label);
+    }
+    p, li {
+      color: var(--secondary);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      color: var(--label);
+    }
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="lang-section" lang="zh-CN">
+      <span class="badge">中文版</span>
+      <h1>翻译王 (TranslateKing) 隐私政策</h1>
+      <p class="updated">更新日期：2026 年 12 月 2 日</p>
+      <p>翻译王（TranslateKing）致力于保护用户隐私与数据安全。本扩展严格遵循最小必要权限原则，并遵守 Chrome Web Store、Microsoft Edge Add-ons 及 Mozilla Add-ons 开发者政策。</p>
+
+      <h2>1. 数据收集与处理方式</h2>
+      <ul>
+        <li><strong>零个人身份信息收集（Zero PII）</strong>：翻译王不收集、不存储、不出售、也不上传您的姓名、邮箱、账号凭据、浏览历史、密码框内容或任何行为遥测数据。</li>
+        <li><strong>纯本地存储</strong>：您的界面偏好、目标语言、自定义网站黑白名单、字幕外观与位置、个人生词本以及可选填入的自定义 AI API Key 均仅保存在您本机浏览器的 <code>chrome.storage.local</code> 中，绝不上传至任何第三方统计或广告服务器。</li>
+        <li><strong>直连所选翻译服务</strong>：仅在您主动触发网页翻译、视频字幕翻译、PDF 翻译或划词查词时，将当前待翻译片段或选中词条由浏览器直接发送至您选择的翻译通道（包括 Google 翻译、Microsoft 必应翻译、MyMemory、您自行配置的 DeepSeek / OpenAI 兼容接口 / 本地 Ollama 服务，以及英文查词与发音查询所使用的公开词典接口 <code>dict.youdao.com</code>）。翻译王不设立中间服务器留存您的阅读内容。</li>
+        <li><strong>本地 PDF 文件零上传</strong>：在 PDF 双语工作台中打开的本地 <code>.pdf</code> 文件完全在浏览器本地由内置 PDF.js 解析渲染，原文件本身永不上传至任何远端服务器，仅需翻译的文本段落按您所选引擎进行直连翻译。</li>
+      </ul>
+
+      <h2>2. 权限使用说明（与 manifest.json 严格一致）</h2>
+      <ul>
+        <li><code>&lt;all_urls&gt;</code>：用于识别用户主动浏览或翻译的外文网页与视频页面，在页面内无损注入双语译文、划词卡片及可拖拽视频双语字幕，并在视频页面以只读方式读取原生字幕流。</li>
+        <li><code>storage</code>：用于在本地持久化您的翻译偏好、字幕设置、网站黑白名单与生词本。</li>
+        <li><code>activeTab</code> 与 <code>scripting</code>：仅在您点击扩展图标、按下快捷键（<code>Alt+T</code>）或点击右键菜单时，向当前标签页按需触发或自愈恢复翻译脚本。</li>
+        <li><code>contextMenus</code>：用于在浏览器右键菜单中提供「翻译 / 还原当前网页」快捷操作。</li>
+      </ul>
+
+      <h2>3. 密码与敏感区域保护</h2>
+      <p>翻译王内置严格过滤规则，自动跳过密码框、敏感表单控件、代码块及第三方标记为 <code>notranslate</code> 的区域，避免误翻译或干扰正常输入。</p>
+
+      <h2>4. 版权与联系</h2>
+      <p>本软件受版权保护（All Rights Reserved）。如对隐私处理有任何疑问或反馈，请通过官方反馈页面 <a href="https://github.com/stwbos/TranslateKing/issues" target="_blank" rel="noopener noreferrer">github.com/stwbos/TranslateKing/issues</a> 或对应浏览器扩展商店页面的开发者联系方式与我们联系。</p>
+    </section>
+
+    <section class="lang-section" lang="en">
+      <span class="badge">English Version</span>
+      <h1>TranslateKing Privacy Policy</h1>
+      <p class="updated">Last updated: December 2, 2026</p>
+      <p>TranslateKing is designed with privacy first. This browser extension follows data-minimization principles and complies with the Chrome Web Store, Microsoft Edge Add-ons, and Mozilla Add-ons Developer Policies.</p>
+
+      <h2>1. Data Handling &amp; Storage</h2>
+      <ul>
+        <li><strong>No Personal Data or Telemetry (Zero PII)</strong>: TranslateKing does not collect, track, log, sell, or transmit your identity, browsing history, credentials, password inputs, or usage analytics.</li>
+        <li><strong>Local-Only Persistence</strong>: All preferences (target language, visual themes, per-site allow/block rules, subtitle layout and height, personal vocabulary wordbook, and any optional user-provided LLM API keys) remain strictly inside your browser's local storage (<code>chrome.storage.local</code>).</li>
+        <li><strong>Direct Transmission to Chosen Providers</strong>: Only when you invoke translation or dictionary lookup are the relevant text segments or selected words sent directly from your browser to the provider you chose (such as Google Translate, Microsoft Translator, MyMemory, your own configured DeepSeek / OpenAI-compatible / local Ollama endpoint, or the public dictionary endpoint <code>dict.youdao.com</code> for definitions and pronunciation). TranslateKing operates no intermediary logging server for your content.</li>
+        <li><strong>Local PDF Privacy</strong>: Local <code>.pdf</code> files opened in PDF Studio are parsed and rendered entirely inside your browser via bundled PDF.js. The PDF binary is never uploaded anywhere; only extracted text paragraphs are sent directly to your selected translation provider.</li>
+      </ul>
+
+      <h2>2. Permissions Justification (Aligned with manifest.json)</h2>
+      <ul>
+        <li><code>&lt;all_urls&gt;</code>: Required to render inline bilingual translations, selection lookup cards, and draggable video dual subtitles on webpages and streaming sites you visit, and to passively read native subtitle tracks on video pages.</li>
+        <li><code>storage</code>: Stores extension preferences, subtitle configuration, site rules, and your saved wordbook locally on your device.</li>
+        <li><code>activeTab</code> &amp; <code>scripting</code>: Activates or recovers the translation script on the active tab when triggered via popup, keyboard shortcut (<code>Alt+T</code>), or context menu.</li>
+        <li><code>contextMenus</code>: Provides a right-click shortcut to translate or restore the current page.</li>
+      </ul>
+
+      <h2>3. Sensitive Field Protections</h2>
+      <p>TranslateKing automatically skips password fields, sensitive inputs, code blocks, and elements marked <code>notranslate</code> to avoid unintended translation or input interference.</p>
+
+      <h2>4. Copyright &amp; Contact</h2>
+      <p>All rights reserved by TranslateKing. For privacy inquiries or support requests, please submit an issue at <a href="https://github.com/stwbos/TranslateKing/issues" target="_blank" rel="noopener noreferrer">github.com/stwbos/TranslateKing/issues</a> or use the developer contact information on the extension's store page.</p>
+    </section>
+
+    <footer>Copyright © 2026 TranslateKing. All rights reserved.</footer>
+  </main>
+</body>
+</html>
