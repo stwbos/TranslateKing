@@ -111,26 +111,26 @@
     <section class="lang-section" lang="zh-CN">
       <span class="badge">中文版</span>
       <h1>翻译王 (TranslateKing) 隐私政策</h1>
-      <p class="updated">更新日期：2026 年 12 月 7 日</p>
+      <p class="updated">更新日期：2026 年 12 月 14 日</p>
       <p>翻译王（TranslateKing）致力于保护用户隐私与数据安全。本扩展严格遵循最小必要权限原则，并遵守 Chrome Web Store、Microsoft Edge Add-ons 及 Mozilla Add-ons 开发者政策。</p>
 
       <h2>1. 数据收集与处理方式</h2>
       <ul>
         <li><strong>零个人身份信息收集（Zero PII）</strong>：翻译王不收集、不存储、不出售、也不上传您的姓名、邮箱、账号凭据、浏览历史、密码框内容或任何行为遥测数据。</li>
-        <li><strong>纯本地存储</strong>：您的界面偏好、目标语言、自定义网站黑白名单、字幕外观与位置、个人生词本以及可选填入的自定义 AI API Key 均仅保存在您本机浏览器的 <code>chrome.storage.local</code> 中，绝不上传至任何第三方统计或广告服务器。</li>
-        <li><strong>直连所选翻译、词典与语音朗读服务</strong>：仅在您主动触发网页翻译、视频字幕翻译、PDF 翻译或划词查词时，将当前待翻译片段或选中词条由浏览器直接发送至您选择的翻译通道（包括 Google 翻译、Microsoft 必应翻译、MyMemory、您自行配置的 DeepSeek / OpenAI 兼容接口 / 本地 Ollama 服务，以及英文查词与发音查询所使用的公开词典接口 <code>dict.youdao.com</code>）。在划词精读或点击朗读按钮时，扩展还会向微软语音合成端点（<code>dev.microsofttranslator.com</code> / <code>*.tts.speech.microsoft.com</code>）预取或合成自然神经人声音频，以实现低延迟发音播放。翻译王不设立中间服务器留存您的阅读内容。</li>
-        <li><strong>本地 PDF 文件零上传</strong>：在 PDF 双语工作台中打开的本地 <code>.pdf</code> 文件完全在浏览器本地由内置 PDF.js 解析渲染，原文件本身永不上传至任何远端服务器，仅需翻译的文本段落按您所选引擎进行直连翻译。</li>
-        <li><strong>图片原位翻译与完全离线本地 OCR</strong>：仅在您点击图片悬停角标或右键「翻译此图片」时，扩展会在浏览器隔离的 Offscreen 沙箱中运行随扩展内置的离线 PaddleOCR（PP-OCRv5 Mobile + ONNX Runtime Web WASM）与 OpenCV 无痕背景修复，在本地识别文字坐标并擦除原字，无需联网下载模型权重；图片像素仅在本地处理，仅当您主动切换视觉大模型或本地未检出文字且已配置视觉模型时，才发送至您自行配置的视觉 API。</li>
+        <li><strong>纯本地存储</strong>：您的界面偏好、目标语言、自定义网站黑白名单、字幕外观与位置、会议双语逐字稿记录、网页高亮与备忘录笔记（Web Highlighter / Memo）、自定义划词工具、个人生词本以及可选填入的自定义 AI API Key 均仅保存在您本机浏览器的 <code>chrome.storage.local</code> 中，绝不上传至任何第三方统计或广告服务器。</li>
+        <li><strong>直连所选翻译、词典与语音朗读服务</strong>：仅在您主动触发网页翻译、视频字幕 / 会议同传翻译、PDF 翻译或划词查词时，将当前待翻译片段或选中词条由浏览器直接发送至您选择的翻译通道（包括 Google 翻译、Microsoft 必应翻译、MyMemory、您自行配置的 DeepSeek / OpenAI 兼容接口 / Anthropic Messages 兼容接口 / 本地 Ollama 服务，以及英文查词与发音查询所使用的公开词典接口 <code>dict.youdao.com</code>）。在划词精读或点击朗读按钮时，扩展还会向微软语音合成端点（<code>dev.microsofttranslator.com</code> / <code>*.tts.speech.microsoft.com</code>）预取或合成自然神经人声音频，以实现低延迟发音播放。翻译王不设立中间服务器留存您的阅读内容。</li>
+        <li><strong>PDF 双语工作台与安全直连拉取</strong>：在 PDF 双语工作台中打开的本地 <code>.pdf</code> 文件完全在浏览器本地由内置 PDF.js 解析渲染，原文件本身永不上传至任何远端服务器；仅当您在工作台或浮动提示中主动打开在线 PDF 链接时，才由浏览器以无凭据（<code>credentials: 'omit'</code>）方式直接下载该公开 PDF 文档（内置私有网段与本地回环 SSRF 拦截及体积上限校验）。需要翻译的文本段落按您所选引擎进行直连翻译。</li>
+        <li><strong>图片原位翻译、区域截图翻译与离线本地 OCR</strong>：仅在您点击图片悬停角标、右键「翻译此图片」或主动触发「区域截图翻译」时，扩展会通过 <code>captureVisibleTab</code> 截取当前可见标签页并在浏览器本地裁剪选区，或读取目标图片并在隔离的 Offscreen 沙箱中运行随扩展内置的离线 PaddleOCR（PP-OCRv5 Mobile + ONNX Runtime Web WASM）与 OpenCV 无痕背景修复，在本地识别文字坐标并擦除原字，无需联网下载模型权重；图片像素仅在本地处理，仅当您主动切换视觉大模型或本地未检出文字且已配置视觉模型时，才发送至您自行配置的视觉 API。</li>
         <li><strong>可选 WebDAV 个人网盘同步</strong>：仅在您手动配置个人 WebDAV 服务器并点击上传/拉取时，浏览器才会直接与您填写的个人 WebDAV 地址通信；同步载荷默认自动剔除敏感 AI API Key 与 WebDAV 密码。</li>
       </ul>
 
       <h2>2. 权限使用说明（与 manifest.json 严格一致）</h2>
       <ul>
-        <li><code>&lt;all_urls&gt;</code>：用于识别用户主动浏览或翻译的外文网页与视频页面，在页面内无损注入双语译文、划词卡片及可拖拽视频双语字幕，并在视频页面以只读方式读取原生字幕流。</li>
-        <li><code>storage</code>：用于在本地持久化您的翻译偏好、字幕设置、网站黑白名单与生词本。</li>
-        <li><code>activeTab</code> 与 <code>scripting</code>：仅在您点击扩展图标、按下快捷键（<code>Alt+T</code>）或点击右键菜单时，向当前标签页按需触发或自愈恢复翻译脚本。</li>
+        <li><code>&lt;all_urls&gt;</code>：用于识别用户主动浏览或翻译的外文网页、视频页面与在线会议网页，在页面内无损注入双语译文、划词卡片及可拖拽双语字幕，并以只读方式读取原生字幕流。</li>
+        <li><code>storage</code>：用于在本地持久化您的翻译偏好、字幕设置、网站黑白名单、网页高亮/备忘录与生词本。</li>
+        <li><code>activeTab</code> 与 <code>scripting</code>：仅在您点击扩展图标、按下快捷键（<code>Alt+T</code>）、触发「区域截图翻译」（调用 <code>captureVisibleTab</code> 捕获当前可见标签页视图并仅在本地裁剪）或点击右键菜单时，向当前标签页按需触发或自愈恢复翻译脚本。</li>
         <li><code>contextMenus</code>：用于在浏览器右键菜单中提供「翻译 / 还原当前网页」与「翻译此图片」快捷操作。</li>
-        <li><code>offscreen</code>（仅 Chromium）：用于仅在用户主动触发「翻译此图片」时创建独立隔离的本地 WASM OCR 推理文档，闲置 5 分钟后自动释放会话并关闭文档。</li>
+        <li><code>offscreen</code>（仅 Chromium）：用于仅在用户主动触发图片或截图 OCR 翻译时创建独立隔离的本地 WASM OCR 推理文档，闲置 5 分钟后自动释放会话并关闭文档。</li>
       </ul>
 
       <h2>3. 密码与敏感区域保护</h2>
@@ -143,26 +143,26 @@
     <section class="lang-section" lang="en">
       <span class="badge">English Version</span>
       <h1>TranslateKing Privacy Policy</h1>
-      <p class="updated">Last updated: December 7, 2026</p>
+      <p class="updated">Last updated: December 14, 2026</p>
       <p>TranslateKing is designed with privacy first. This browser extension follows data-minimization principles and complies with the Chrome Web Store, Microsoft Edge Add-ons, and Mozilla Add-ons Developer Policies.</p>
 
       <h2>1. Data Handling &amp; Storage</h2>
       <ul>
         <li><strong>No Personal Data or Telemetry (Zero PII)</strong>: TranslateKing does not collect, track, log, sell, or transmit your identity, browsing history, credentials, password inputs, or usage analytics.</li>
-        <li><strong>Local-Only Persistence</strong>: All preferences (target language, visual themes, per-site allow/block rules, subtitle layout and height, personal vocabulary wordbook, and any optional user-provided LLM API keys) remain strictly inside your browser's local storage (<code>chrome.storage.local</code>).</li>
-        <li><strong>Direct Transmission to Chosen Translation, Dictionary &amp; Speech Services</strong>: Only when you invoke translation or dictionary lookup are the relevant text segments or selected words sent directly from your browser to the provider you chose (such as Google Translate, Microsoft Translator, MyMemory, your own configured DeepSeek / OpenAI-compatible / local Ollama endpoint, or the public dictionary endpoint <code>dict.youdao.com</code> for definitions and pronunciation). When using selection lookup cards or clicking audio playback, the extension also communicates with Microsoft neural speech endpoints (<code>dev.microsofttranslator.com</code> / <code>*.tts.speech.microsoft.com</code>) to prefetch or synthesize low-latency speech audio. TranslateKing operates no intermediary logging server for your content.</li>
-        <li><strong>Local PDF Privacy</strong>: Local <code>.pdf</code> files opened in PDF Studio are parsed and rendered entirely inside your browser via bundled PDF.js. The PDF binary is never uploaded anywhere; only extracted text paragraphs are sent directly to your selected translation provider.</li>
-        <li><strong>In-Place Image Translation &amp; Offline Local OCR</strong>: Only when you explicitly click the image hover badge or right-click and choose "Translate This Image", TranslateKing runs bundled offline PaddleOCR (PP-OCRv5 Mobile + ONNX Runtime Web WASM) and OpenCV inpainting inside an isolated browser Offscreen Document entirely on-device with zero external model downloads. Image pixels stay local unless you manually switch to Vision AI or local OCR finds no text and you have configured your own vision AI model.</li>
+        <li><strong>Local-Only Persistence</strong>: All preferences (target language, visual themes, per-site allow/block rules, subtitle layout and height, Meeting Copilot session transcripts, Web Highlighter highlights and Memo notes, custom selection toolbar tools, personal vocabulary wordbook, and any optional user-provided LLM API keys) remain strictly inside your browser's local storage (<code>chrome.storage.local</code>).</li>
+        <li><strong>Direct Transmission to Chosen Translation, Dictionary &amp; Speech Services</strong>: Only when you invoke translation or dictionary lookup are the relevant text segments or selected words sent directly from your browser to the provider you chose (such as Google Translate, Microsoft Translator, MyMemory, your own configured DeepSeek / OpenAI-compatible / Anthropic Messages API / local Ollama endpoint, or the public dictionary endpoint <code>dict.youdao.com</code> for definitions and pronunciation). When using selection lookup cards or clicking audio playback, the extension also communicates with Microsoft neural speech endpoints (<code>dev.microsofttranslator.com</code> / <code>*.tts.speech.microsoft.com</code>) to prefetch or synthesize low-latency speech audio. TranslateKing operates no intermediary logging server for your content.</li>
+        <li><strong>PDF Studio &amp; Safe Direct Fetching of Online PDFs</strong>: Local <code>.pdf</code> files opened in PDF Studio are parsed and rendered entirely inside your browser via bundled PDF.js and are never uploaded anywhere. When you explicitly open an online PDF URL in PDF Studio, the browser fetches that public URL directly without credentials (<code>credentials: 'omit'</code>) with SSRF private-network blocking and response-size limits enforced; only extracted text paragraphs are sent directly to your selected translation provider.</li>
+        <li><strong>In-Place Image Translation, Screenshot Translate &amp; Offline Local OCR</strong>: Only when you click the image hover badge, choose "Translate This Image", or invoke "Screenshot Translate", TranslateKing captures the visible tab via <code>captureVisibleTab</code> and crops it locally (for screenshot selection) or inspects the target image and runs bundled offline PaddleOCR (PP-OCRv5 Mobile + ONNX Runtime Web WASM) and OpenCV inpainting inside an isolated browser Offscreen Document on-device with zero external model downloads. Image pixels stay local unless you manually switch to Vision AI or local OCR finds no text and you have configured your own vision AI model.</li>
         <li><strong>Optional Personal WebDAV Sync</strong>: Only when you explicitly configure your own WebDAV server and click upload or pull does the browser communicate directly with your personal WebDAV endpoint; sensitive AI API keys and WebDAV passwords are stripped from synced payloads by default.</li>
       </ul>
 
       <h2>2. Permissions Justification (Aligned with manifest.json)</h2>
       <ul>
-        <li><code>&lt;all_urls&gt;</code>: Required to render inline bilingual translations, selection lookup cards, and draggable video dual subtitles on webpages and streaming sites you visit, and to passively read native subtitle tracks on video pages.</li>
-        <li><code>storage</code>: Stores extension preferences, subtitle configuration, site rules, and your saved wordbook locally on your device.</li>
-        <li><code>activeTab</code> &amp; <code>scripting</code>: Activates or recovers the translation script on the active tab when triggered via popup, keyboard shortcut (<code>Alt+T</code>), or context menu.</li>
+        <li><code>&lt;all_urls&gt;</code>: Required to render inline bilingual translations, selection lookup cards, and draggable video/meeting dual subtitles on webpages and streaming or meeting sites you visit, and to passively read native subtitle tracks on supported sites.</li>
+        <li><code>storage</code>: Stores extension preferences, subtitle configuration, site rules, Web Highlighter / Memo notes, and your saved wordbook locally on your device.</li>
+        <li><code>activeTab</code> &amp; <code>scripting</code>: Activates or recovers the translation script on the active tab when triggered via popup, keyboard shortcut (<code>Alt+T</code>), Screenshot Translate (which uses <code>captureVisibleTab</code> to capture and locally crop the visible viewport on user action), or context menu.</li>
         <li><code>contextMenus</code>: Provides right-click shortcuts to translate/restore the current page or translate a specific webpage image.</li>
-        <li><code>offscreen</code> (Chromium only): Creates an isolated Offscreen Document on demand to run local WASM OCR inference when the user translates an image, automatically releasing and closing after 5 minutes of idle time.</li>
+        <li><code>offscreen</code> (Chromium only): Creates an isolated Offscreen Document on demand to run local WASM OCR inference when the user translates an image or screenshot, automatically releasing and closing after 5 minutes of idle time.</li>
       </ul>
 
       <h2>3. Sensitive Field Protections</h2>

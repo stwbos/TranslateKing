@@ -167,6 +167,10 @@
     footer a:hover {
       text-decoration: underline;
     }
+    :where(a, button, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -185,20 +189,20 @@
 
     <section class="grid" aria-label="核心特性">
       <article class="card">
-        <h2>网页双语伴读</h2>
-        <p>自动识别外文网页并在原文下方无缝插入译文，或一键切换纯译文替换；提供 7 款自适应主题与贴边悬浮球，深度兼容 X、LinkedIn、Wikipedia 与 Shadow DOM 站点。</p>
+        <h2>网页双语伴读与离线 OCR 图片翻译</h2>
+        <p>自动识别外文网页并在原文下方无缝插入译文，或一键切换纯译文替换；提供 6 款自适应主题、贴边悬浮球、网页高亮备忘录及本地离线 PaddleOCR 图片/截图原位翻译。</p>
       </article>
       <article class="card">
-        <h2>全平台可拖拽视频字幕</h2>
-        <p>支持 YouTube、Bilibili 与全网 HTML5 / 画中画视频实时双语字幕，字幕高度支持上下自由拖拽与持久化记忆，内置时间轴总结检查器与一键 .SRT 导出。</p>
+        <h2>全平台视频字幕与会议双语同传</h2>
+        <p>支持 YouTube、Bilibili 与全网 HTML5 / 画中画视频实时双语字幕与时间轴总结，新增 Google Meet、Microsoft Teams 与 Zoom 网页端会议实时同传及 AI 纪要导出。</p>
       </article>
       <article class="card">
         <h2>学术 PDF 双语工作台</h2>
         <p>左原文可划词复制、右译文 1:1 坐标原位覆盖，自动保护数学公式与双栏图表；支持对照 / 仅译 / 原文三视图实时切换、拖放打开与三模式打印导出。</p>
       </article>
       <article class="card">
-        <h2>划词精读 · 输入互译 · 多引擎</h2>
-        <p>内置免费双擎开箱即用，自由接入 DeepSeek、OpenAI 兼容接口与本地 Ollama；支持 Ctrl 悬停单段译、三击空格输入框互译与本地生词本 CSV 导出。</p>
+        <h2>划词精读 · 输入互译 · 多端同步</h2>
+        <p>内置免费双擎开箱即用，自由接入 DeepSeek、OpenAI / Anthropic 接口与本地 Ollama；支持 Ctrl 悬停单段译、三击空格输入框互译、生词本导出与 WebDAV 个人网盘同步。</p>
       </article>
     </section>
 
